@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Profile | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+const ic=n=>`<i data-lucide="${n}"></i>`;
+const f=a=>`<div class="f3">${a.map(([k,v])=>`<div><span class="mute">${k}</span><br>${v}</div>`).join('')}</div>`;
+const ph=esc(USER.phone),ad=esc(USER.address),em=esc(USER.emergency);
+page('profile','My Profile: '+esc(USER.name),`<div class="prof">${card('',`<img class="photo" src="${USER.photo||'logo.png'}" alt=""><p>${tag(USER.role+', '+USER.id)}</p><h2>${esc(USER.name)}</h2>`+links(['Employee ID: TGA-611','Department: Software Development','Date of Joining: 12 Oct 2022','Email: '+esc(USER.email),'Phone: '+ph,'Location: Hyderabad, India']))}<div>
+${card('Employment &amp; Work Details',f([['Reporting Manager',boss()?esc(boss().n+' ('+boss().r+')'):'None'],['Team','Self Service Portal'],['Designation',esc(USER.role)],['Work Location','Hybrid (WFO / WFH)'],['Employment Type','Full-time Permanent']]))}
+<div class="split even">${card('Personal Details',f([['Date of Birth','14 May 1996'],['Blood Group',esc(USER.blood)]])+links(['Emergency Contact: '+em,'Permanent Address: '+ad]))}${card('Skills &amp; Certifications',['React.js','TypeScript','Node.js','UI/UX Design','Agile Methodologies','Cloud Solutions'].map(tag).join(' '))}${card('Educational Qualifications',links(['Master of Technology (M.Tech)<div class="mute">Computer Science, 2019</div>','Bachelor of Engineering (B.E.)<div class="mute">Information Technology, 2017</div>']))}${card('Bank &amp; Statutory Details',links(['PF Account','PAN Number','Bank Account linked']))}</div></div></div>`,`<button class="alt">${ic('pencil')}Edit Profile</button>`);
+const F=[['name','Full name'],['role','Designation'],['email','Email'],['phone','Phone'],['address','Address'],['emergency','Emergency contact'],['blood','Blood group']];
+$('.top button').onclick=()=>{pop('Edit profile',`<form id="pf"><label>Photo<input type="file" id="ph" accept="image/*"></label>${F.map(([k,l])=>`<label>${l}<input name="${k}" value="${esc(USER[k])}" required></label>`).join('')}<button type="submit">Save changes</button></form>`);
+let photo=USER.photo;
+$('#ph').onchange=e=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),s=Math.min(i.width,i.height);c.width=c.height=320;c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,320,320);photo=c.toDataURL('image/jpeg',.85)};i.src=URL.createObjectURL(e.target.files[0])};
+$('#pf').onsubmit=e=>{e.preventDefault();const n=Object.fromEntries(F.map(([k])=>[k,e.target.elements[k].value.trim()])),old=USER.name;
+if(n.name!==old){if(emps().some(x=>x.id!==ME&&x.n===n.name))return say('That name is already used');
+for(const k of Object.keys(localStorage))if(k.startsWith('tga-')&&k!=='tga-me')localStorage.setItem(k,localStorage.getItem(k).split(JSON.stringify(old)).join(JSON.stringify(n.name)))}
+store.set('me',{...n,photo});location.reload()}};
+</script></body></html>

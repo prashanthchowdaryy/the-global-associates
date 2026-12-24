@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leave Approvals | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+page('manager','Team Leave Approvals','<div id="m"></div>');
+function show(){const all=leaves();$('#m').innerHTML=card('Leave requests',all.length?table(['Employee','From','To','Type','Days','Status',''],all.map((l,i)=>[esc(l.name),esc(l.from),esc(l.to),esc(l.type),l.days,tag(l.status),l.status==='Pending'?`<button class="green" data-m="Approved" data-i="${i}">Approve</button> <button class="red" data-m="Rejected" data-i="${i}">Reject</button>`:''])):'<p>No leave requests yet. Submit one from Apply Leave.</p>')}
+$('#m').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;const all=leaves();all[+b.dataset.i].status=b.dataset.m;store.set('leaves',all);show()};
+show();
+</script></body></html>

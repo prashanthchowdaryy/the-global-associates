@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assets | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+page('assets','Assets','<div id="m"></div>');
+crud($('#m'),'assets','Company assets',[['Asset'],['Serial number'],['Assigned to'],['Issued on','date'],['Condition',['Good','Needs repair','Returned']]],[['Laptop','TGA-LT-001',USER.name,'2022-10-12','Good']],false);
+</script></body></html>

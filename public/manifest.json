@@ -1,0 +1,1 @@
+{"name": "TGA Connect+", "short_name": "TGA Connect", "start_url": "login.html", "display": "standalone", "background_color": "#0b383b", "theme_color": "#0b383b", "icons": [{"src": "logo.png", "sizes": "330x322", "type": "image/png"}]}

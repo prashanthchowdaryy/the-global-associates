@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payroll | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+const seed=[[USER.name,'45000','18000','25000','2400','200','900']];
+page('payroll','Payroll Processing','<div id="m"></div><br><div id="run"></div>',`<button id="go">Run payroll</button>`);
+crud($('#m'),'salary','Salary structure (monthly, INR)',['Employee','Basic','HRA','Allowances','PF','Professional tax','TDS'].map((n,i)=>[n,i?'number':'text']),seed,false);
+$('#go').onclick=()=>{const rows=store.get('salary',seed).map(r=>{const g=+r[1]+ +r[2]+ +r[3],d=+r[4]+ +r[5]+ +r[6];return[r[0],g,d,g-d]});
+$('#run').innerHTML=card('Payroll result',table(['Employee','Gross','Deductions','Net pay'],rows.map(r=>r.map((v,i)=>i?'₹'+v.toLocaleString('en-IN'):esc(v))))+'<br><button id="csv">Download CSV</button>');
+$('#csv').onclick=()=>save('payroll.csv',[['Employee','Gross','Deductions','Net'],...rows].map(r=>r.map(v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n'))};
+</script></body></html>

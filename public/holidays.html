@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Holiday Calendar | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+page('holidays','Holiday Calendar','<div id="h"></div><br><div id="d"></div>');
+const rows=holidays().slice().sort().map(([d,n])=>[new Date(d+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}),esc(n)]);
+$('#h').innerHTML=card('Company holidays',table(['Date','Holiday'],rows)+(isHR()?'<p class="mute">Add or edit holidays in HR Admin, under Holidays.</p>':''));
+if(isHR())crud($('#d'),'dates','Birthdays and joining dates',[['Employee'],['Date of birth','date'],['Joining date','date']],DATES,false);
+</script></body></html>

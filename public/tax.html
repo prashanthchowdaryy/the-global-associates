@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tax Declaration | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+page('tax','Tax Declaration','<div id="m"></div>');
+crud($('#m'),'tax','Declarations',[['Employee'],['Financial year',['2026-27','2027-28']],['Regime',['New','Old']],['Section',['80C','80D','HRA','Home loan interest','Other']],['Amount (INR)','number']],[[USER.name,'2026-27','Old','80C','150000']],true);
+</script></body></html>

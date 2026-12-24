@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roles <title>Dashboard | Permissions | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+const roles=['Employee','Manager','HR','Admin'],perms=['View own records','Approve team leave','Manage employees','Run payroll','Manage roles'];
+const def={Employee:[0],Manager:[0,1],HR:[0,1,2,3],Admin:[0,1,2,3,4]};let v=store.get('roles',def);
+page('roles','Roles &amp; Permissions',card('Access by role',table(['Permission',...roles],perms.map((p,i)=>[p,...roles.map(r=>`<input type="checkbox" style="width:auto" aria-label="${r}: ${p}" data-r="${r}" data-p="${i}" ${v[r].includes(i)?'checked':''}>`)]))+'<p class="mute">The backend must enforce these. Changing them here does not restrict anyone yet.</p>'));
+$('main').onchange=e=>{const{r,p}=e.target.dataset;v[r]=e.target.checked?[...v[r],+p]:v[r].filter(x=>x!==+p);store.set('roles',v);say('Saved on this device')};
+</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body class="signin"><form class="card" id="f"><img src="logo.png" alt="The Global Associates"><h1>TGA Connect+</h1>
+<div class="seg"><button type="button" class="on" data-as="emp">Employee</button><button type="button" data-as="hr">Admin</button></div>
+<label>Work email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<p class="err" id="er" role="alert"></p><button type="submit">Sign in</button><p class="mute">Forgot your password? Ask HR to reset it.</p></form>
+<script>let as='emp';const F=document.getElementById('f');
+document.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{as=b.dataset.as;document.querySelectorAll('[data-as]').forEach(x=>x.classList.toggle('on',x===b))});
+F.onsubmit=async e=>{e.preventDefault();const er=document.getElementById('er');er.textContent='';
+try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({as,email:F.email.value,password:F.password.value})}),d=await r.json();
+if(!r.ok)return er.textContent=d.error;sessionStorage.setItem('tga',d.role);location.href=d.role==='hr'?'admin.html':'dashboard.html'}catch(x){er.textContent='Cannot reach the server'}};
+</script></body></html>

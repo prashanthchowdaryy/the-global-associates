@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Team Hierarchy | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+const shut=new Set();let sel=ME;
+page('directory','Team hierarchy','<div class="card"><h2>Top performers of November 2026</h2><div id="top"></div></div><br><div class="card" id="info"></div><br><div class="card"><div class="tree" id="t"></div></div>','<a class="btn" href="directory.html">View list</a>');
+const kids=id=>emps().filter(e=>e.m===id);
+const under=id=>kids(id).flatMap(k=>[k.id,...under(k.id)]);
+const li=e=>`<li><button class="alt node2" data-m="n" data-id="${e.id}" style="${e.id===sel?'outline:2px solid var(--teal)':''}">${av(e.n)}<span><b>${esc(e.n)}</b><span class="mute" style="display:block">${esc(e.r)}</span></span>${kids(e.id).length?tag((shut.has(e.id)?'+':'')+kids(e.id).length):''}</button>${kids(e.id).length&&!shut.has(e.id)?`<ul>${kids(e.id).map(li).join('')}</ul>`:''}</li>`;
+const PERF={'TGA-101':4.95,[ME]:4.88,'TGA-612':4.82,'TGA-302':4.75,'TGA-613':4.70};
+const scores=()=>store.get('perf',PERF);
+const BADGE=['Best Performer of the Month','Top Contributor','Outstanding','High Achiever','Rising Star'];
+function top5(){const sc=scores();$('#top').innerHTML=grid(emps().filter(e=>sc[e.id]).sort((a,b)=>sc[b.id]-sc[a.id]).slice(0,5).map((e,i)=>card('',`<div class="row">${av(e.n)}<div><b>${esc(e.n)}</b><div class="mute">${esc(e.r)}</div></div></div><p>Performance: <b>${(+sc[e.id]).toFixed(2)}/5</b></p>${tag('Rank '+(i+1))} ${tag(BADGE[i])}<p class="mute">${e.d}</p>`)))}
+function draw(){top5();const all=emps(),e=all.find(x=>x.id===sel),no=under(sel);
+$('#t').innerHTML=`<ul>${all.filter(x=>!x.m).map(li).join('')}</ul>`;
+$('#info').innerHTML=`<h2>${esc(e.n)}, ${esc(e.r)}</h2><p>Reports to: <b>${esc(boss(sel)?.n||'Nobody')}</b></p><p>Works directly under them: <b>${kids(sel).map(k=>esc(k.n)).join(', ')||'Nobody'}</b></p><p class="mute">${no.length} people in their whole team</p>`+(isHR()&&e.m?`<label>Change manager<select id="mg">${all.filter(x=>x.id!==sel&&!no.includes(x.id)).map(x=>`<option value="${x.id}" ${x.id===e.m?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label>`:'')+(isHR()?`<label>Performance score (out of 5)<input id="sc" type="number" min="0" max="5" step="0.01" value="${scores()[sel]||''}"></label>`:'');
+if($('#sc'))$('#sc').onchange=v=>{const n=Math.min(5,Math.max(0,+v.target.value||0));store.set('perf',{...scores(),[sel]:n});draw()};
+if($('#mg'))$('#mg').onchange=v=>{const r=store.get('emp',SEED);r.find(x=>x[0]===sel)[4]=v.target.value;store.set('emp',r);draw()};icons()}
+$('#t').onclick=ev=>{const b=ev.target.closest('[data-id]');if(!b)return;const id=b.dataset.id;if(id===sel)shut.has(id)?shut.delete(id):shut.add(id);sel=id;draw()};
+draw();
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Employee Directory | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+const node=(n,r)=>`<div class="node"><b>${n}</b><div class="mute">${r}</div></div>`;
+page('directory','Employee Directory',grid([`<input id="q" type="search" placeholder="Search by name or title" aria-label="Search employees">`,`<select id="dp" aria-label="Department"><option value="">All departments (${PEOPLE.length} employees)</option>${[...new Set(PEOPLE.map(p=>p[2]))].map(x=>`<option>${x}</option>`).join('')}</select>`])+`<div class="dir"><div class="card"><h2>Total employees: ${PEOPLE.length}</h2>${[['All departments',''],...[...new Set(PEOPLE.map(p=>p[2]))].map(x=>[x+' ('+PEOPLE.filter(p=>p[2]===x).length+')',x])].map(([l,v])=>`<div class="item"><a href="#" data-d="${v}">${l}</a></div>`).join('')}</div><div id="r"></div></div>`,`<button class="alt" id="v">List view</button><a class="btn" href="hierarchy.html">Team hierarchy</a>`);
+const draw=()=>{const q=$('#q').value.toLowerCase(),x=$('#dp').value;$('#r').innerHTML=grid(PEOPLE.filter(p=>(p[0]+p[1]).toLowerCase().includes(q)&&(!x||p[2]===x)).map(([n,r,d])=>card('',`<div class="row">${av(n)}<div style="flex:1"><b>${n}</b><div class="mute">${r}<br>${d}</div></div>${tag('Active')}</div><div class="item"></div><p class="row"><i data-lucide="mail"></i>${n.split(' ')[0].toLowerCase()}@${DOMAIN}</p><p class="row"><i data-lucide="phone"></i>+91 98765 ${String(PEOPLE.findIndex(p=>p[0]===n)+1).padStart(5,'0')}</p><button class="alt">View profile</button>`)))};
+const show=()=>{draw();icons()};
+show();$('#v').onclick=e=>{const l=$('#r').classList.toggle('list');e.target.textContent=l?'Grid view':'List view'};
+document.querySelectorAll('[data-d]').forEach(a=>a.onclick=e=>{e.preventDefault();const v=a.dataset.d;if(v==='Operations'){$('#r').innerHTML=card('','No sample records for this department.');return}$('#dp').value=v;show()});
+$('#q').oninput=$('#dp').onchange=show;
+</script></body></html>

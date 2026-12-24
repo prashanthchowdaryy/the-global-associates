@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Attendance | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+const P=tag('Present'),O='<span class="tag wfh">WFH</span>',W=tag('WFO'),L=t=>`<span class="tag pend">${t}</span>`;
+const rows=attendance(),extra=rows.filter(r=>!ATT.some(x=>x[0]===r[0]));
+const present=18+extra.length,wfh=4+extra.filter(r=>r[4]==='WFH').length;
+page('attendance','Attendance Tracker &amp; Timesheets',`<p><input type="month" value="2026-12" style="width:auto" aria-label="Month"></p>`+stats([['Total Work Days','22 Days'],['Present',present+' Days'],['Work From Home',wfh+' Days'],['On Leave','1 Day'],['Average Shift Duration','8h 42m']])+`<div class="split">${card('Calendar View',table(['Date','Status','Check-In','Check-Out','Break Duration','Total Hours','Mode'],rows.map(r=>{const d=new Date(r[0]+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'});return r[4]==='Leave'?[d,'<span class="tag pend">On Leave</span>','-','-','-','-','<span class="tag pend">Planned Leave</span>']:[d,tag('Present'),r[1],r[2]||'In Progress',r[3],hm(worked(r)),`<span class="tag ${r[4]==='WFH'?'wfh':''}">${r[4]}</span>`]})))}${card('Monthly Clock-In Trend',chart(week())+'<div class="item">Late Check-ins / Exceptions <b>0</b></div>')}</div>`,`<button class="alt">Download Attendance Report</button>`);
+const T=$('main table'),all=T.innerHTML;stepper($('input[type=month]'),['October 2026','November 2026','December 2026'],2,i=>T.innerHTML=i===2?all:'<tr><td>Records for this month load from the backend.</td></tr>');
+</script></body></html>

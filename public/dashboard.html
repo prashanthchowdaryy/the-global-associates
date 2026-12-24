@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script><script src="app.js"></script></head><body>
+<script>
+const ic=n=>`<i data-lucide="${n}"></i>`;
+const head=t=>`<div class="row" style="justify-content:space-between"><h2>${t}</h2>${ic('chevron-right')}</div>`;
+const arc=(c,len,off)=>`<path d="M20 100A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="${c}" stroke-width="24" stroke-dasharray="${len} 100" stroke-dashoffset="${-off}"/>`;
+const pair=()=>`<div class="chart pair">${week().map(([l,v])=>`<div><i style="height:${Math.min(100,v*10)}%" title="${v} h worked"></i><i style="height:90%" title="9 h target"></i><span class="mute">${l}</span></div>`).join('')}</div>`;
+const W=week(),A=attendance().filter(r=>r[0]<=today()),in_=A.filter(r=>r[1]),pc=(n,t)=>t?Math.round(n*100/t):0;
+const rate=pc(in_.length,A.length),wfo=pc(in_.filter(r=>r[4]==='WFO').length,in_.length),total=+W.reduce((s,x)=>s+x[1],0).toFixed(1);
+const hr=new Date().getHours(),hi=hr<12?'Morning':hr<17?'Afternoon':'Evening';
+page('dashboard',`Good ${hi}, ${esc(USER.name.split(' ')[0])}!`,`<div class="dash"><div><div class="m3">
+<div class="card h2"><img class="photo" src="${USER.photo||'logo.png'}" alt=""><p>${tag(USER.role+', '+USER.id)}</p><h2>${esc(USER.name)}</h2><p class="mute">The Global Associates</p></div>
+${card('',`<div class="big">${balance('Annual / Privileged Leave')} Days</div><p class="mute">Annual leave balance</p>${bars(Object.keys(LEAVE).map(t=>[t,pc(balance(t),LEAVE[t][0]),balance(t)+' left']))}`)}
+${card('',`<div class="row" style="justify-content:space-between"><div><div class="big">${rate}%</div><p class="mute">Attendance rate<br>WFO ${wfo}%<br>WFH ${in_.length?100-wfo:0}%</p></div>${donut(rate,'')}</div>`)}
+<div class="card w2">${head('Employee Attendance')}<div class="row" style="flex-wrap:wrap">${[['green','building','Login WFO'],['','home','Login WFH'],['red','log-out','Logout WFO'],['amber','log-out','Logout WFH']].map(([c,i,t])=>`<button class="${c}" data-m="${t}">${ic(i)}${t}</button>`).join('')}</div><div class="cols"><div><span class="mute">Login Time</span><br><b id="in">${todayRow()?.[1]||'--:--'}</b></div><div><span class="mute">Break</span><br><b>${todayRow()?.[3]||'00h 00m'}</b></div><div><span class="mute">Status</span><br><b id="st">${!todayRow()?'Not logged in':todayRow()[2]?'Logged out':'Active'}</b></div></div></div>
+${card('',`<p class="mute">Today's Attendance: ${tag(todayRow()?'Present':'Not marked')}</p><div class="big">${hm(worked(todayRow()))}</div><p class="mute">Working Hours</p>${bars([["Of 9 hour day",Math.min(100,pc(worked(todayRow()),540))]])}`)}
+${card('',head('Weekly Attendance')+`<svg class="gauge" viewBox="0 0 200 110">${arc('#cfdadd',100,0)}${arc('#14877a',Math.min(100,pc(total,45)),0)}<text x="100" y="90" text-anchor="middle" font-size="28" font-weight="700">${total}</text><text x="100" y="106" text-anchor="middle" font-size="10">of 45 hours</text></svg><p class="mute">Hours logged this week</p>`)}
+${card('',head('Weekly Working Hours')+pair())}</div>
+<div class="split even">${card('<a href="hierarchy.html">My team</a>',list(emps().filter(e=>e.m===ME).map(e=>[e.n,e.r]))||'<p class="mute">No direct reports</p>')}${card('<a href="holidays.html">Upcoming holidays</a>',links(holidays().filter(h=>h[0]>=today()).slice(0,4).map(h=>`<div class="between"><b>${esc(h[1])}</b><span class="mute">${h[0]}</span></div>`)))}</div></div>
+<div><h2>Celebrations &amp; events</h2>${card('',list(events().slice(0,4).map(e=>[e[0],e[1]])))}
+<div class="card pay"><p>TGA Connect+</p><h2>Financials / Payslips</h2>${links([['Basic',pay().b],['HRA',pay().h],['Allowances',pay().a],['Deductions',-pay().ded]].map(([k,v])=>`<div class="between"><span>${k}</span><span>${inr(v)}</span></div>`))}<p>Take Home Pay</p><div class="big">${inr(pay().net)}</div><button class="alt">Download Payslip (Dec 2026)</button></div></div></div>`,
+`<button class="alt" id="w">${ic('plus')}Add Widget</button><a class="btn" href="leave.html">${ic('plus')}Request Leave</a>`);
+$('#w').onclick=()=>pop('Add widget','<p>Widgets can be chosen once the backend is connected.</p>');
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{if(b.dataset.m==='Login WFO'){say('Checking location');const[ok,msg]=await atOffice();if(!ok)return say(msg)}const no=clock(b.dataset.m);if(no)return say(no);location.reload()});
+setInterval(()=>{if(todayRow()&&!todayRow()[2]&&!document.querySelector('dialog'))location.reload()},60000);
+</script></body></html>
