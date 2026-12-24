@@ -1,10 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body class="signin"><form class="card" id="f"><img src="logo.png" alt="The Global Associates"><h1>TGA Connect+</h1>
-<div class="seg"><button type="button" class="on" data-as="emp">Employee</button><button type="button" data-as="hr">Admin</button></div>
-<label>Work email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-<p class="err" id="er" role="alert"></p><button type="submit">Sign in</button><p class="mute">Forgot your password? Ask HR to reset it.</p></form>
-<script>let as='emp';const F=document.getElementById('f');
-document.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{as=b.dataset.as;document.querySelectorAll('[data-as]').forEach(x=>x.classList.toggle('on',x===b))});
-F.onsubmit=async e=>{e.preventDefault();const er=document.getElementById('er');er.textContent='';
-try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({as,email:F.email.value,password:F.password.value})}),d=await r.json();
-if(!r.ok)return er.textContent=d.error;sessionStorage.setItem('tga',d.role);location.href=d.role==='hr'?'admin.html':'dashboard.html'}catch(x){er.textContent='Cannot reach the server'}};
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | TGA Connect+</title><link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Raleway,sans-serif;font-variant-numeric:lining-nums;min-height:100vh;display:grid;grid-template-columns:1.35fr 1fr;background:#fff;color:#10201f}
+.stage{position:relative;overflow:hidden;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:56px}
+.half{position:absolute;top:0;left:20%;width:300px;height:170px;border-radius:0 0 300px 300px;background:#06302f}
+.word{position:absolute;font-weight:900;line-height:.82;letter-spacing:-.02em;user-select:none}
+.side{left:24px;top:40px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:150px;color:transparent;-webkit-text-stroke:2px #333}
+.stack{left:190px;top:19vh;font-size:clamp(90px,10vw,170px);color:#1c1c1c}
+.orbit{position:absolute;border:2px solid #1f5c54;border-radius:50%;animation:spin 40s linear infinite}
+.orbit:after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:#e4531f;top:14%;left:12%}
+.o1{width:760px;height:760px;left:-190px;top:44%}.o2{width:420px;height:420px;right:-110px;top:-170px;animation-duration:26s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots{position:absolute;right:48px;top:44%;width:156px;height:104px;background:radial-gradient(#e4531f 2px,transparent 3px) 0 0/26px 26px}
+.copy{position:relative}h1{font-size:clamp(34px,4vw,62px);font-weight:900;line-height:1.05}.copy p{margin:14px 0 24px;color:#cfd8d7;max-width:440px;line-height:1.6}
+.badges{display:flex;gap:12px;flex-wrap:wrap}.badges span{background:#f1f3f4;color:#10201f;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14px}
+main{display:grid;place-items:center;padding:32px}form{width:min(380px,100%)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px;line-height:1.15;margin-bottom:40px}.brand img{width:80px;height:80px;border-radius:50%}
+h2{font-size:30px;font-weight:900;margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid #e3e9e8;margin-bottom:22px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:12px;font:700 15px Raleway,sans-serif;color:#6b7c7a;cursor:pointer}.tabs button.on{color:#0b7270;border-color:#e4531f}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:16px}input{display:block;width:100%;margin-top:6px;padding:14px;border:1.5px solid #cbd6d5;border-radius:8px;font:inherit}
+input:focus{outline:3px solid #0b727033;border-color:#0b7270}
+.go{width:100%;padding:15px;border:0;border-radius:8px;background:#0b7270;color:#fff;font:700 16px Raleway,sans-serif;cursor:pointer}.go:hover{background:#085957}
+button:focus-visible{outline:3px solid #e4531f}#er{color:#b3261e;min-height:22px;font-size:14px}.help{margin-top:16px;color:#6b7c7a;font-size:14px;text-align:center}
+@media(max-width:900px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}.stage{padding:32px 24px;min-height:220px}.word,.dots,.badges,.copy p{display:none}.brand{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.orbit{animation:none}}
+
+/* liquid glass */
+body{background:#e6f1f2;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-10%;z-index:-1;background:radial-gradient(32% 38% at 18% 22%,#7fe0cfcc,transparent 70%),radial-gradient(30% 36% at 82% 18%,#8fc2ffb3,transparent 70%),radial-gradient(34% 40% at 72% 82%,#ffc49aa6,transparent 70%),radial-gradient(36% 42% at 25% 85%,#b9b4ff99,transparent 70%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3%,-3%) scale(1.06)}}
+.stage{background:none;color:#10201f}.half{background:linear-gradient(180deg,#0b7270cc,#0b727055);box-shadow:inset 0 -2px 2px #fff}
+.side{-webkit-text-stroke:2px #0b727040}.stack{color:#0b727017}.orbit{border-color:#0b727040}.orbit:after{box-shadow:inset 2px 2px 4px #ffffffb3,0 8px 18px #e4531f55}
+.copy p{color:#3d5452}
+form,.badges span{background:linear-gradient(135deg,#ffffffb3,#ffffff4d 45%,#ffffff80);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid #fff;box-shadow:inset 1px 1px 1px #fff,inset 0 0 18px #ffffff66,0 12px 34px #0b383b24}
+form{width:min(420px,100%);padding:32px;border-radius:30px;text-align:center}
+.logo{width:112px;height:112px;background:#fff;border-radius:50%}h2{font-size:26px;margin:14px 0 18px}
+label{text-align:left}
+.tabs{display:inline-grid;border:0;background:#ffffff8c;border-radius:999px;padding:4px;box-shadow:0 6px 18px #0b383b1a}
+.tabs button{border:0;margin:0;border-radius:999px;padding:9px 20px;color:#10201f}.tabs button.on{background:#fff;color:#0b7270;box-shadow:0 2px 8px #0b383b26}
+input{background:#ffffff99;border:1px solid #fff;border-radius:14px;box-shadow:inset 0 2px 6px #0b383b1a}
+.go{border-radius:999px;background:linear-gradient(135deg,#149a8c,#0b6260);box-shadow:inset 0 1px 1px #ffffffa6,0 8px 18px #0b383b40}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+</style></head><body>
+<section class="stage">
+<div class="half"></div><div class="word side" aria-hidden="true">TEAM</div><div class="word stack" aria-hidden="true">PEOPLE<br>FIRST</div>
+<div class="orbit o1"></div><div class="orbit o2"></div><div class="dots"></div>
+<div class="copy"><h1>Your People Engine</h1><p>Attendance, leave, payslips and learning for The Global Associates team, in one place.</p>
+<div class="badges"><span>ISO 9001:2015 Certified</span><span>Delivering Sales &amp; Marketing Solutions Globally</span></div></div>
+</section>
+<main><form id="f">
+<img class="logo" src="logo.png" alt="The Global Associates"><h2>TGA Connect+</h2>
+<div class="tabs"><button type="button" class="on" data-as="emp">Employee</button><button type="button" data-as="hr">Admin</button></div>
+<label>Work email<input name="email" type="email" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<p id="er" role="alert"></p><button class="go" type="submit">Sign in as Employee</button>
+<p class="help">Forgot your password? Ask HR to reset it.</p>
+</form></main>
+<script>
+let as='emp';const F=document.getElementById('f'),er=document.getElementById('er');
+document.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{as=b.dataset.as;er.textContent='';document.querySelectorAll('[data-as]').forEach(x=>x.classList.toggle('on',x===b));F.querySelector('.go').textContent='Sign in as '+b.textContent});
+F.onsubmit=async e=>{e.preventDefault();er.textContent='';
+try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({as,email:F.elements.email.value,password:F.elements.password.value})}),d=await r.json();
+if(!r.ok)return er.textContent=d.error;sessionStorage.setItem('tga',d.role);location.href=d.role==='hr'?'admin.html':'dashboard.html'}catch(x){er.textContent='Cannot reach the server. Try again.'}};
 </script></body></html>
